@@ -111,7 +111,7 @@ Configured repository secret:
 
 - `UPLOAD_PASSWORD_SHA256`: hash of the generated shared password.
 
-There are **no long-lived AWS access keys in GitHub**. OIDC trusts only `repo:koplas/serverless-fileshare:ref:refs/heads/main` with the STS audience. Pull requests cannot assume the role. The role can assume only the two regions' CDK bootstrap deployment, file-publishing and lookup roles. Standard CDK bootstrap CloudFormation execution roles have AdministratorAccess: treat write access to `main` and workflow files as privileged AWS infrastructure access. Apply branch protection before inviting untrusted contributors.
+There are **no long-lived AWS access keys in GitHub**. OIDC trusts only the immutable subject `repo:koplas@54645365/serverless-fileshare@1467477508:ref:refs/heads/main` with the STS audience. The owner/repository IDs match this repository's OIDC configuration; repository-name reuse cannot inherit deployment access. Pull requests cannot assume the role. The role can assume only the two regions' CDK bootstrap deployment, file-publishing and lookup roles. Standard CDK bootstrap CloudFormation execution roles have AdministratorAccess: treat write access to `main` and workflow files as privileged AWS infrastructure access. Apply branch protection before inviting untrusted contributors.
 
 To rotate the password, generate a new one, update the GitHub secret with its hash, redeploy, and update the Keychain/password-manager entry. Existing download links are independent of the upload password. Rotation invalidates management requests using the old password.
 

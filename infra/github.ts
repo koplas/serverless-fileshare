@@ -11,7 +11,7 @@ export class GitHubAccessStack extends Stack {
       roleName: 'FileshareGitHubDeploy', maxSessionDuration: Duration.hours(1),
       assumedBy: new iam.FederatedPrincipal(providerArn, { StringEquals: {
         'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
-        'token.actions.githubusercontent.com:sub': 'repo:koplas/serverless-fileshare:ref:refs/heads/main',
+        'token.actions.githubusercontent.com:sub': 'repo:koplas@54645365/serverless-fileshare@1467477508:ref:refs/heads/main',
       } }, 'sts:AssumeRoleWithWebIdentity'),
       description: 'Main-branch GitHub Actions access to the two CDK bootstrap environments for fileshare.',
     });
