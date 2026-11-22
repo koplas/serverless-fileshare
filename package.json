@@ -1,0 +1,27 @@
+{
+  "name": "schwabauer-fileshare",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "build:backend": "node scripts/build-backend.mjs",
+    "build": "npm run build:web && npm run build:backend",
+    "check": "tsc --noEmit",
+    "synth": "npm run build && cdk synth --strict",
+    "diff": "npm run build && cdk diff",
+    "deploy": "npm run build && cdk deploy FileshareEdge Fileshare --require-approval broadening",
+    "cdk": "cdk",
+    "password": "node scripts/password.mjs",
+    "test": "cd backend && go test -race ./..."
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "aws-cdk": "^2.1100.0",
+    "aws-cdk-lib": "^2.240.0",
+    "constructs": "^10.4.0",
+    "esbuild": "^0.27.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.0"
+  }
+}

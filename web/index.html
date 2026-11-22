@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>Send · private file sharing</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead"><a class="brand" href="/" aria-label="Send home">send<span aria-hidden="true">.</span></a><span class="eyebrow">A simpler way to share</span></header>
+    <section class="intro" aria-labelledby="title"><p class="eyebrow">Private by default</p><h1 id="title">Big files.<br>One small link.</h1><p class="lede">Send files up to 100 GiB, straight from your browser. Pick up where you left off, even after closing this tab.</p></section>
+    <div id="notice" class="notice" role="alert" hidden></div>
+    <section class="panel" aria-labelledby="access-title">
+      <div class="section-heading"><span class="step" aria-hidden="true">01</span><div><h2 id="access-title">Your upload access</h2><p>The shared upload password stays in this tab only.</p></div></div>
+      <form id="access-form" class="access-form"><label for="password">Upload password</label><div class="input-row"><input id="password" type="password" autocomplete="current-password" required placeholder="Enter the shared password"><button type="submit" id="unlock">Use password</button></div></form>
+      <div id="access-state" class="access-state" role="status"></div>
+    </section>
+    <section class="panel" aria-labelledby="upload-title">
+      <div class="section-heading"><span class="step" aria-hidden="true">02</span><div><h2 id="upload-title">Choose something to send</h2><p>Files transfer directly to private storage, in resumable chunks.</p></div></div>
+      <label id="drop-zone" class="drop-zone" for="file-picker"><span class="drop-icon" aria-hidden="true">↥</span><strong>Drop files here, or browse</strong><span>Any file type · up to 100 GiB per file</span><input id="file-picker" type="file" multiple aria-label="Choose files to upload"></label>
+      <div id="selection" class="selection" role="status">No files selected</div>
+      <button id="upload" type="button" disabled>Upload files</button>
+    </section>
+    <section class="history" aria-labelledby="history-title"><div class="history-heading"><div><p class="eyebrow">On this browser</p><h2 id="history-title">Your transfers</h2></div><span id="history-count" class="badge">0 files</span></div><p id="empty" class="empty">Your files will appear here. Upload progress and finished links are saved on this device.</p><div id="transfers" class="transfers"></div></section>
+    <footer><p>Upload sessions last 30 days. Shared files are stored for 90 days.</p><p>Anyone with a download link can access that file. Share it thoughtfully.</p></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,79 @@
+name: Verify and deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fileshare-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CDK_DEFAULT_ACCOUNT: ${{ vars.AWS_ACCOUNT_ID }}
+  CDK_DEFAULT_REGION: eu-central-1
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.x'
+          cache-dependency-path: backend/go.sum
+      - run: npm ci
+      - run: npm run check
+      - run: go test -race ./...
+        working-directory: backend
+      - run: npm run build
+      - run: npx cdk synth --strict --quiet
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.x'
+          cache-dependency-path: backend/go.sum
+      - run: npm ci
+      - run: npm run build
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: eu-central-1
+          role-session-name: fileshare-${{ github.run_id }}
+      - run: npx cdk diff FileshareEdge Fileshare --no-change-set
+      - name: Deploy production
+        env:
+          HOSTED_ZONE_ID: ${{ vars.HOSTED_ZONE_ID }}
+          UPLOAD_PASSWORD_SHA256: ${{ secrets.UPLOAD_PASSWORD_SHA256 }}
+        run: |
+          test -n "$HOSTED_ZONE_ID"
+          test -n "$UPLOAD_PASSWORD_SHA256"
+          npx cdk deploy FileshareEdge Fileshare --require-approval never \
+            --parameters "*:HostedZoneId=$HOSTED_ZONE_ID" \
+            --parameters "Fileshare:UploadPasswordSha256=$UPLOAD_PASSWORD_SHA256"
+      - name: Check public surface
+        run: |
+          curl --fail --silent --show-error --retry 6 --retry-all-errors --retry-delay 10 https://send.schwabauer.co/ -o /dev/null
+          status=$(curl --silent --show-error -o /dev/null -w '%{http_code}' https://send.schwabauer.co/api/uploads/00000000000000000000000000000000)
+          test "$status" = 401
