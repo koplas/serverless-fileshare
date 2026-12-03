@@ -42,7 +42,7 @@ Delivery failures and failed asynchronous Lambda executions go to an encrypted S
 
 ## Development and checks
 
-Prerequisites: Go 1.27 (the CI toolchain), Node.js 24 or later, npm, and AWS CLI v2 for deployment.
+Prerequisites: Go 1.27 (the CI toolchain), Node.js 26.14.0 (pinned in `.node-version`), npm, and AWS CLI v2 for manual deployment.
 
 ```sh
 npm ci

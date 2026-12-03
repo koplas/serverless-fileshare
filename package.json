@@ -3,6 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": "^26.14.0"
+  },
   "scripts": {
     "build:web": "node scripts/build-web.mjs",
     "build:backend": "node scripts/build-backend.mjs",
@@ -16,12 +19,12 @@
     "test": "cd backend && go test -race ./..."
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
-    "aws-cdk": "^2.1100.0",
-    "aws-cdk-lib": "^2.240.0",
-    "constructs": "^10.4.0",
-    "esbuild": "^0.28.1",
-    "tsx": "^4.21.0",
-    "typescript": "^5.9.0"
+    "@types/node": "^26.6.11",
+    "aws-cdk": "^2.1149.0",
+    "aws-cdk-lib": "^2.278.0",
+    "constructs": "^10.8.1",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }
